@@ -12,10 +12,9 @@
  * @file stats.c
  * @brief Implementation file for basic statistics functions
  *
- * This file contains the implementation (currently stubs) of functions
+ * This file contains the implementation of functions
  * that perform analysis on an array of unsigned char, such as calculating
- * the mean, median, maximum, minimum, and sorting. The actual logic will
- * be implemented in later commits.
+ * the mean, median, maximum, minimum, and sorting.
  *
  * @author LinZhou
  * @date   2025/08/24
@@ -29,46 +28,76 @@
 #define SIZE (40)
 
 void main() {
-
   unsigned char test[SIZE] = { 34, 201, 190, 154,   8, 194,   2,   6,
                               114,  88,  45,  76, 123,  87,  25,  23,
                               200, 122, 150,  90,  92,  87, 177, 244,
                               201,   6,  12,  60,   8,   2,   5,  67,
                                 7,  87, 250, 230,  99,   3, 100,  90};
 
-  /* Other Variable Declarations Go Here */
-  /* Statistics and Printing Functions Go Here */
-
+  print_array(test,SIZE);
+  print_statistics(test, SIZE);
+  printf("\nAfter sorting"); 
+  print_array(test,SIZE);
 }
 
 void print_statistics(unsigned char *data, unsigned int length) {
-    // TODO: implement later
+    printf("Array statistics:\n");
+    printf("Minimum: %d\n", find_minimum(data, length));
+    printf("Maximum: %d\n", find_maximum(data, length));
+    printf("Mean   : %d\n", find_mean(data, length));
+    printf("Median : %d\n", find_median(data, length));
 }
 
 void print_array(unsigned char *data, unsigned int length) {
-    // TODO: implement later
+    printf("Array elements:\n");
+    for (unsigned int i = 0; i < length; i++) {
+        printf("%d ", data[i]);
+        if ((i + 1) % 10 == 0) printf("\n");
+    }
+    printf("\n");
 }
 
 unsigned char find_median(unsigned char *data, unsigned int length) {
-    // TODO: implement later
-    return 0;
+    sort_array(data, length);  
+    if (length % 2 == 0) {
+        return (data[length/2 - 1] + data[length/2]) / 2;
+    } else {
+        return data[length/2];
+    }
 }
 
 unsigned char find_mean(unsigned char *data, unsigned int length) {
-    // TODO: implement later
-    return 0;
+    unsigned int sum = 0;
+    for (unsigned int i = 0; i < length; i++) {
+        sum += data[i];
+    }
+    return (unsigned char)(sum / length);
 }
 
 unsigned char find_maximum(unsigned char *data, unsigned int length) {
-    // TODO: implement later
-    return 0;
+    unsigned char max = data[0];
+    for (unsigned int i = 1; i < length; i++) {
+        if (data[i] > max) max = data[i];
+    }
+    return max;
 }
 
 unsigned char find_minimum(unsigned char *data, unsigned int length) {
-    // TODO: implement later
-    return 0;
+    unsigned char min = data[0];
+    for (unsigned int i = 1; i < length; i++) {
+        if (data[i] < min) min = data[i];
+    }
+    return min;
 }
 
 void sort_array(unsigned char *data, unsigned int length) {
-    // TODO: implement later
+    for (unsigned int i = 0; i < length - 1; i++) {
+        for (unsigned int j = i + 1; j < length; j++) {
+            if (data[i] < data[j]) { 
+                unsigned char temp = data[i];
+                data[i] = data[j];
+                data[j] = temp;
+            }
+        }
+    }
 }
